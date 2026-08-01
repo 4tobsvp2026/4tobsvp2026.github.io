@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Convive-App</title>
+        <link rel="stylesheet" href="styles.css"/>
+        <script src="https://kit.fontawesome.com/377410c737.js" crossorigin="anonymous"></script>
+    </head>
+    <body>
+    <!-- Barra Superior Fija -->
+    <header class="app-header">
+        <div class="header-visible">
+            <h1><i class="fa-solid fa-user"></i> Convive-App</h1>
+            <!-- Botón para desplegar -->
+            <button id="btn-desplegar-header" class="btn-menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- PANEL DESPLEGABLE (Oculto por defecto) -->
+        <div id="panel-desplegable" class="header-panel">
+            <div class="panel-contenido">
+                <h3>Accesos Rápidos</h3>
+                <ul class="panel-links">
+                    <li><a href="https://forms.gle/V8EDn36tUC3ATgxSA" target="_blank"><i class="fa-solid fa-phone"></i> Reportar Errores</a></li>
+                    <!-- 🔥 Cambiado a un botón con data-pantalla para que tu script lo reconozca -->
+                    <li><button class="nav-btn-panel" data-pantalla="pantalla-config"><i class="fa-solid fa-gear"></i> Ajustes de la App</button></li>
+                </ul>
+                <p class="panel-version">Desarrollado por alumnos • Powered by Z.ai (LLM)</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- PANTALLA: AJUSTES -->
+    <section id="pantalla-config" class="pantalla">
+        <div class="config-contenedor">
+            <h2>Ajustes de la App</h2>
+            <p class="config-subtitulo">Personalizá la configuración para tu institución educativa.</p>
+
+            <!-- Tarjeta de Configuración -->
+            <div class="config-tarjeta">
+                <div class="config-tarjeta-titulo">
+                    <i class="fa-solid fa-link"></i>
+                    <h3>Formulario de Reportes</h3>
+                </div>
+
+                <p class="config-tarjeta-descripcion">
+                    Ingresá el enlace del formulario seguro provisto por tu establecimiento educativo (Google Forms, Microsoft Forms, etc.).
+                </p>
+
+                <!-- Campo para pegar el link -->
+                <input type="url" id="input-url-formulario" placeholder="https://forms.gle/...">
+
+                <!-- Botón de guardado -->
+                <button id="btn-guardar-config">
+                    Guardar Enlace
+                </button>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ⚡ ACÁ VA EL CAMBIO (Abajo del header y arriba del nav) ⚡ -->
+    <main class="app-contenido">
+        
+        <!-- PANTALLA 1: APRENDER -->
+        <section id="pantalla-aprender" class="pantalla activa">
+            <h2>Aprender</h2>
+            <p>Guías e información clave sobre convivencia escolar.</p>
+            <div class="aprender-tarjetas-titulo">
+                <span class="destacado">Contenido educativo basado en la investigación científica sobre el cerebro</span>, las emociones y la convivencia digital. <span class="destacado">Tocá cada tarjeta para expandir su contenido</span>
+            </div>
+            <div class="aprender-tarjetas-desplegables">
+                <details>
+                    <summary class="aprender-tarjetas-desplegables-titulo">¿Qué es el Bullying?</summary>
+                    <div>
+                        <p class="aprender-tarjetas-desplegables-contenido">
+                            El bullying o acoso escolar es toda conducta intencional, repetida y abusiva que causa daño físico, emocional o social a una persona que se encuentra en una situación de desventaja o desequilibrio de poder.
+                        </p>
+                    </div>
+                </details>
+            </div>
+            <div class="aprender-tarjetas-desplegables">
+                <details>
+                    <summary class="aprender-tarjetas-desplegables-titulo">Tipos de violencia escolar</summary>
+                    <div>
+                        <p class="aprender-tarjetas-desplegables-contenido">
+                            <span class="destacado">Física:</span> golpes, empujones, daños a objetos personales.
+                            <span class="destacado">Verbal:</span> insultos, burlas, apodos hirientes, amenazas.
+                            <span class="destacado">Psicológica:</span> exclusión, rumores, manipulación, aislamiento.
+                            <span class="destacado">Digital:</span> agresiones a través de medios electrónicos (ciberbullying).
+                            No es un "juego" ni algo que "hay que aguantar". Toda forma de acoso deja huella en el cerebro y en el cuerpo.
+                        </p>
+                </details>
+            </div>
+            <div class="aprender-tarjetas-desplegables">
+                <!-- Tarjeta 1: Ciberbullying -->
+                <details>
+                    <summary class="aprender-tarjetas-desplegables-titulo">Ciberbullying</summary>
+                    <div>
+                        <p class="aprender-tarjetas-desplegables-contenido">
+                            El ciberbullying es el acoso que ocurre en internet o mediante dispositivos digitales: mensajes, redes sociales, grupos, juegos online. Puede incluir insultos, difusión de imágenes, exclusión o suplantación de identidad.<br><br>
+                            <span class="destacado">Alcance amplio:</span> llega a muchísimas personas en segundos.<br>
+                            <span class="destacado">Disponibilidad 24/7:</span> no se detiene al salir de la escuela.<br>
+                            <span class="destacado">Anonimato del agresor:</span> facilita la crueldad y dificulta el arreglo.<br>
+                            <span class="destacado">Huella permanente:</span> lo publicado puede quedar ahí por años.<br>
+                            <span class="destacado">Difícil de escapar:</span> el teléfono siempre está presente.<br>
+                            El ciberbullying activa las mismas áreas cerebrales de amenaza que el acoso físico: el dolor social es real y medible.
+                        </p>
+                    </div>
+                </details>
+            </div>
+
+            <div class="aprender-tarjetas-desplegables">
+                <!-- Tarjeta 2: Bioquímica del estrés -->
+                <details>
+                    <summary class="aprender-tarjetas-desplegables-titulo">Bioquímica del estrés</summary>
+                    <div>
+                        <p class="aprender-tarjetas-desplegables-contenido">
+                            Cuando el cerebro percibe una amenaza real o simbólica, el cuerpo libera hormonas de defensa. Es una respuesta antigua de supervivencia que se activa también en situaciones sociales modernas.<br><br>
+                            <span class="destacado">Cortisol — la hormona del estrés:</span> mantiene al cuerpo en estado de alerta prolongada. En exceso, daña la memoria, el sueño, las emociones y el sistema inmune. Sube cuando sentimos presión sostenida o amenaza constante.<br>
+                            <span class="destacado">Adrenalina — la hormona de la acción:</span> prepara al cuerpo para una reacción inmediata de lucha o huida: acelera el corazón, tensa los músculos, agudiza los sentidos y envía sangre a los músculos. Es lo que sentís como "mariposas" o taquicardia.<br>
+                            Sentir estas hormonas no significa que estés en peligro real: tu sistema de alarma se activó. Con técnicas de regulación podés calmarlas.
+                        </p>
+                    </div>
+                </details>
+            </div>
+
+            <div class="aprender-tarjetas-desplegables">
+                <!-- Tarjeta 3: Secuestro Amigdalino -->
+                <details>
+                    <summary class="aprender-tarjetas-desplegables-titulo">Secuestro Amigdalino</summary>
+                    <div>
+                        <p class="aprender-tarjetas-desplegables-contenido">
+                            La amígdala es el centro de alarma del cerebro. Cuando percibe una amenaza, "secuestra" el funcionamiento normal y toma el control rápido, antes de que la parte racional pueda pensar.<br><br>
+                            <span class="destacado">Activación:</span> la amígdala se activa como una alarma de incendio.<br>
+                            <span class="destacado">Bloqueo:</span> la corteza prefrontal (encargada del razonamiento, la planificación y el control de impulsos) se bloquea temporalmente.<br>
+                            <span class="destacado">Reacción automática:</span> reaccionamos de forma automática para gritar, golpear, huir o quedarse paralizado/a.<br>
+                            El secuestro amigdalino tarda entre 20 y 40 minutos en recuperarse. Durante ese tiempo es más probable reaccionar de forma impulsiva o agresiva. Por eso, no tomes decisiones importantes mientras estás enojado/a o con miedo. Podés acelerar la recuperación con respiración profunda, ejercicio suave y alejarte del estímulo. Tu cerebro racional vuelve.
+                        </p>
+                    </div>
+                </details>
+            </div>
+
+            <div class="aprender-tarjetas-desplegables">
+                <!-- Tarjeta 4: Empatía -->
+                <details>
+                    <summary class="aprender-tarjetas-desplegables-titulo">Empatía</summary>
+                    <div>
+                        <p class="aprender-tarjetas-desplegables-contenido">
+                            La empatía es la capacidad de ponernos en el lugar del otro. No es solo "ser buena gente": activa sustancias químicas en el cerebro que mejoran la convivencia.<br><br>
+                            <span class="destacado">Oxitocina — la hormona del vínculo:</span> se libera con el afecto, el contacto amigable, la colaboración y la confianza. Favorece los lazos, reduce el miedo y aumenta la generosidad. Es lo que sentimos al abrazar a alguien o al sentir que pertenecemos a un grupo.<br>
+                            <span class="destacado">Serotonina — el neurotransmisor del bienestar:</span> regula el estado de ánimo, el sueño, el apetito y la sensación de calma. Niveles adecuados de serotonina se asocian con mayor equilibrio emocional y menos agresividad.<br>
+                            Cuando escuchás a alguien, lo validás o lo acompañás, ambos cerebros liberan oxitocina y serotonina. La convivencia sana es, literalmente, buena química.
+                        </p>
+                    </div>
+                </details>
+            </div>
+
+            <div class="aprender-tarjetas-desplegables">
+                <!-- Tarjeta 5: Tecnología y Algoritmos -->
+                <details>
+                    <summary class="aprender-tarjetas-desplegables-titulo">Tecnología y Algoritmos</summary>
+                    <div>
+                        <p class="aprender-tarjetas-desplegables-contenido">
+                            Las redes sociales no muestran "toda la realidad": los algoritmos deciden qué ves según tu actividad, para maximizar el tiempo que pasás en la plataforma.<br><br>
+                            <span class="destacado">Burbujas de filtro:</span> los algoritmos te muestran contenido similar a lo que ya consumiste, aislando perspectivas distintas. Cada vez ves menos lo que no coincide con tus gustos.<br>
+                            <span class="destacado">Cámaras de eco:</span> te rodean de opiniones parecidas a las tuyas, amplificando creencias y dificultando el pensamiento crítico. Lo que todos dicen parece "verdad" solo porque se repite.<br>
+                            <span class="destacado">Por qué se viraliza lo agresivo:</span> los contenidos que generan indignación, miedo o enojo producen más interacción (comentarios, shares). El algoritmo los amplifica porque le sirven al negocio. Esto puede normalizar la violencia y distorsionar la realidad. Antes de compartir algo preguntate: ¿es verdad?, ¿es necesario?, ¿hace bien a alguien?
+                        </p>
+                    </div>
+                </details>
+            </div>
+
+            <div class="aprender-tarjetas-desplegables">
+                <!-- Tarjeta 6: Ciudadanía Digital -->
+                <details>
+                    <summary class="aprender-tarjetas-desplegables-titulo">Ciudadanía Digital</summary>
+                    <div>
+                        <p class="aprender-tarjetas-desplegables-contenido">
+                            Ser ciudadano digital es ejercer derechos y responsabilidades también en internet. Tu presencia online tiene consecuencias reales.<br><br>
+                            <span class="destacado">Huella digital:</span> todo lo que hacés en internet deja un rastro: publicaciones, comentarios, "me gusta", fotos. Lo que subas puede quedar ahí durante años y ser visto por personas que no imaginás.<br>
+                            <span class="destacado">Privacidad:</span> cuidá tus datos personales (dirección, teléfono, contraseñas, rutinas). Revisá la configuración de privacidad de cada red que uses, no compartas información de otras personas sin permiso y pensá dos veces antes de aceptar contactos desconocidos.<br>
+                            <span class="destacado">Uso responsable:</span> antes de publicar, preguntate: ¿es verdad?, ¿es necesario?, ¿hace bien a alguien? Si la respuesta es "no" en alguna, no lo publiques.
+                        </p>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+
+        <!-- PANTALLA 2: REGULAR -->
+        <!-- PANTALLA 2: REGULAR (Con Contenido y Temporizadores) -->
+        <section id="pantalla-regular" class="pantalla">
+            <div class="regular-header">
+                <h2>Calmar el cuerpo para calmar la mente</h2>
+                <p>Herramientas concretas para reducir el estrés y desactivar la reacción biológica de defensa. Usalas cuando sientas activación emocional.</p>
+            </div>
+
+            <!-- Tarjeta Informativa Inicial -->
+            <div class="tarjeta-regular-info">
+                <h3>¿Qué me pasa?</h3>
+                <p>Si sentís corazón rápido, tensión, miedo, ganas de llorar o de gritar, no estás loco/a ni exagerando. Es tu cuerpo liberando cortisol y adrenalina, las hormonas de defensa.</p>
+                <p class="nota-alerta">Es una respuesta natural de tu sistema de alarma. Es normal y se puede calmar. Tu cuerpo se preparó para una amenaza que probablemente no sea de vida o muerte: ahora le podés avisar que está a salvo.</p>
+            </div>
+
+            <!-- 🫁 COMPONENTE 1: RESPIRACIÓN GUIADA 4-7-8 -->
+            <div class="tarjeta-ejercicio">
+                <div class="ejercicio-header">
+                    <h3>Respiración Guiada 4-7-8</h3>
+                    <span id="estado-respiracion" class="badge-estado">Listo</span>
+                </div>
+                
+                <!-- Círculo Visual del Temporizador -->
+                <div class="circulo-respiracion-contenedor">
+                    <div id="circulo-animado" class="circulo-respiracion">
+                        <span id="contador-respiracion">0</span>
+                    </div>
+                </div>
+                
+                <p class="ejercicio-descripcion">Técnica 4-7-8: Inhalar 4 segundos · Retener 7 segundos · Exhalar 8 segundos. Esta técnica activa el sistema nervioso parasimpático, que es el "freno" natural del cuerpo frente al estrés.</p>
+                <button id="btn-comenzar-respiracion" class="btn-accion-azul">Comenzar</button>
+            </div>
+
+            <!-- ⏱️ COMPONENTE 2: TEMPORIZADOR DE ENFRIAMIENTO -->
+            <div class="tarjeta-ejercicio">
+                <h3>Temporizador de Enfriamiento</h3>
+                <p class="ejercicio-descripcion">Tu cerebro necesita entre 20 y 40 minutos para volver a razonar, no tomes decisiones impulsivas ahora.</p>
+                
+                <!-- Selector de Minutos -->
+                <div class="selectores-tiempo">
+                    <button class="btn-tiempo active" data-minutos="20">20 min</button>
+                    <button class="btn-tiempo" data-minutos="30">30 min</button>
+                    <button class="btn-tiempo" data-minutos="40">40 min</button>
+                </div>
+                
+                <!-- Reloj -->
+                <div id="reloj-enfriamiento" class="reloj-display">20:00</div>
+                
+                <button id="btn-iniciar-enfriamiento" class="btn-accion-azul">Iniciar Enfriamiento</button>
+            </div>
+
+
+
+
+
+
+            <!-- MÓDULO DE REGULACIÓN CORPORAL Y PSICOMOTRICIDAD -->
+            <div class="tarjeta-dark modulo-regulacion-box">
+                <h3><i class="fa-solid fa-heart-pulse icono-neon"></i> Regulación Corporal</h3>
+                <p class="texto-secundario-dark desc-modulo">
+                    Tu cuerpo habla cuando sentís emociones intensas. Realizá este circuito guiado para reconectar con tu organismo y recuperar la calma.
+                </p>
+            
+                <!-- Botón Principal de Inicio -->
+                <button id="btn-iniciar-regulacion" class="btn-accion-azul btn-full">
+                    <i class="fa-solid fa-play"></i> Iniciar Regulación Corporal
+                </button>
+            
+                <!-- CONTENEDOR SECUENCIAL (Oculto por defecto) -->
+                <div id="circuito-regulacion" class="circuito-contenedor oculto">
+
+                    <!-- PASO 1: PULSO INICIAL -->
+                    <div id="paso-pulso-inicial" class="paso-circuito">
+                        <span class="badge-paso">Paso 1 de 4</span>
+                        <h4>Medición de Frecuencia Cardíaca Inicial</h4>
+                        <p>Buscá tu pulso en la muñeca o en el cuello. Presioná el botón y contá tus pulsaciones mientras corre el tiempo.</p>
+
+                        <div class="cronometro-box">
+                            <div id="timer-pulso-1" class="numero-cronometro">06</div>
+                            <button id="btn-start-pulso-1" class="btn-mini-accion">Contar (6 seg)</button>
+                        </div>
+                    
+                        <div id="input-pulso-1-area" class="input-pulso-grupo">
+                            <label for="pulsaciones-1">¿Cuántas pulsaciones contaste?</label>
+                            <div class="input-flex">
+                                <input type="number" id="pulsaciones-1" placeholder="Ej: 8" min="1" max="30">
+                                <button id="btn-guardar-pulso-1" class="btn-mini-accion">Calcular</button>
+                            </div>
+                        </div>
+
+                        <div id="resultado-pulso-1" class="mensaje-resultado"></div>
+                        <button id="btn-ir-paso-2" class="btn-accion-azul btn-full mt-10 oculto">Siguiente: Elegir Emoción &rarr;</button>
+                    </div>
+                
+                    <!-- PASO 2: SELECCIÓN DE EMOCIÓN -->
+                    <div id="paso-emocion" class="paso-circuito oculto">
+                        <span class="badge-paso">Paso 2 de 4</span>
+                        <h4>¿Qué emoción sentís en este momento?</h4>
+                        <p>Seleccioná una para personalizar tus ejercicios de psicomotricidad:</p>
+
+                        <div class="grid-emociones">
+                            <button class="btn-emocion" data-emocion="ansiedad">Ansiedad</button>
+                            <button class="btn-emocion" data-emocion="enojo">Enojo</button>
+                            <button class="btn-emocion" data-emocion="frustracion">Frustración</button>
+                            <button class="btn-emocion" data-emocion="miedo">Miedo</button>
+                            <button class="btn-emocion" data-emocion="tristeza">Tristeza</button>
+                            <button class="btn-emocion" data-emocion="angustia">Angustia</button>
+                            <button class="btn-emocion" data-emocion="alegria">Alegría</button>
+                            <button class="btn-emocion" data-emocion="felicidad">Felicidad</button>
+                        </div>
+                    </div>
+                
+                    <!-- PASO 3: ESCANEO Y EJERCICIO GUIADO -->
+                    <div id="paso-ejercicio" class="paso-circuito oculto">
+                        <span class="badge-paso">Paso 3 de 4</span>
+                        <h4 id="titulo-ejercicio-emocion">Ejercicio Recomendado</h4>
+
+                        <!-- Escaneo Corporal -->
+                        <div class="box-escaneo">
+                            <h5><i class="fa-solid fa-magnifying-glass"></i> Escaneo Corporal de Registro</h5>
+                            <ul id="lista-escaneo">
+                                <!-- Se carga con JS -->
+                            </ul>
+                        </div>
+                    
+                        <!-- Rutina Psicomotriz -->
+                        <div class="box-rutina">
+                            <h5><i class="fa-solid fa-child-reaching"></i> Rutina Corporal</h5>
+                            <ol id="lista-rutina">
+                                <!-- Se carga con JS -->
+                            </ol>
+                        </div>
+                    
+                        <button id="btn-ir-paso-4" class="btn-accion-azul btn-full mt-15">Terminé la rutina: Medir cambio &rarr;</button>
+                    </div>
+                
+                    <!-- PASO 4: PULSO FINAL Y COMPARATIVA -->
+                    <div id="paso-evaluacion" class="paso-circuito oculto">
+                        <span class="badge-paso">Paso 4 de 4</span>
+                        <h4>Registro de Cambio Fisiológico</h4>
+                        <p>Volvé a medir tus pulsaciones durante 6 segundos para observar cómo respondió tu cuerpo.</p>
+
+                        <div class="cronometro-box">
+                            <div id="timer-pulso-2" class="numero-cronometro">06</div>
+                            <button id="btn-start-pulso-2" class="btn-mini-accion">Contar (6 seg)</button>
+                        </div>
+                    
+                        <div id="input-pulso-2-area" class="input-pulso-grupo">
+                            <label for="pulsaciones-2">¿Cuántas pulsaciones contaste esta vez?</label>
+                            <div class="input-flex">
+                                <input type="number" id="pulsaciones-2" placeholder="Ej: 6" min="1" max="30">
+                                <button id="btn-calcular-comparativa" class="btn-mini-accion">Ver Resultados</button>
+                            </div>
+                        </div>
+                    
+                        <!-- Comparativa de Pulsaciones -->
+                        <div id="box-comparativa" class="tarjeta-resumen oculto mt-15">
+                            <h5><i class="fa-solid fa-chart-line"></i> Resultado del Impacto Corporal:</h5>
+                            <p id="texto-comparativa"></p>
+
+                            <hr class="separador-sutil">
+
+                            <!-- Autoevaluación 1 al 10 -->
+                            <label for="escala-emocional">En una escala del 1 al 10, ¿cómo te sentís ahora?</label>
+                            <input type="range" id="escala-emocional" min="1" max="10" value="5">
+                            <div class="visor-escala">
+                                Estado: <span id="val-escala">5</span> / 10
+                            </div>
+                        
+                            <button id="btn-finalizar-circuito" class="btn-accion-azul btn-full mt-15">Finalizar Regulación</button>
+                        </div>
+                    </div>
+                
+                </div>
+            </div>
+
+
+
+
+        </section>
+
+
+<!-- PANTALLA 3: MEDIAR (Modo Oscuro Nativo) -->
+        <section id="pantalla-mediar" class="pantalla">
+            <div class="mediar-header">
+                <h2>Guía de Mediación</h2>
+                <p class="texto-secundario-dark">Pasos para resolver conflictos de forma pacífica y segura. Encontrá herramientas concretas según tu rol.</p>
+            </div>
+
+            <div class="aprender-tarjetas-desplegables">
+                
+                <!-- Tarjeta 1: Si sos la persona afectada -->
+                <details class="tarjeta-dark">
+                    <summary class="aprender-tarjetas-desplegables-titulo">Si sos la persona afectada</summary>
+                    <div>
+                        <div class="aprender-tarjetas-desplegables-contenido">
+                            <span class="subtitulo-dark">Qué hacer ahora</span>
+                            <ul>
+                                <li><span class="destacado-dark">Buscá un lugar seguro</span> donde te sientas protegido/a.</li>
+                                <li><span class="destacado-dark">Hablá con un adulto de confianza:</span> familia, tutor/a, preceptor/a.</li>
+                                <li><span class="destacado-dark">Guardá evidencias:</span> capturas de pantalla, mensajes, fechas.</li>
+                                <li><span class="destacado-dark">No respondas con violencia:</span> no te baja del riesgo y puede usarse contra vos.</li>
+                            </ul>
+
+                            <span class="subtitulo-dark">Cómo protegerte</span>
+                            <ul>
+                                <li>Bloqueá al agresor/a en redes y mensajería.</li>
+                                <li>Configurá tu privacidad en cada plataforma.</li>
+                                <li>Evitá quedarte solo/a en lugares de riesgo.</li>
+                                <li>Pedí acompañamiento hasta que la situación se resuelva.</li>
+                            </ul>
+
+                            <span class="subtitulo-dark">Tus derechos</span>
+                            <p>A recibir educación en un ambiente seguro, a ser escuchado/a sin ser revictimizado/a, a que se proteja tu identidad durante el proceso y a recibir acompañamiento emocional.</p>
+                        </div>
+                    </div>
+                </details>
+            </div>
+
+                <!-- Tarjeta 2: Si tuviste un conflicto -->
+            <div class="aprender-tarjetas-desplegables">
+                <details class="tarjeta-dark">
+                    <summary class="aprender-tarjetas-desplegables-titulo">Si tuviste un conflicto</summary>
+                    <div>
+                        <div class="aprender-tarjetas-desplegables-contenido">
+                            <span class="subtitulo-dark">Escucha activa</span>
+                            <p>Atendé sin interrumpir, mirando a la persona. Parafraseá: <span class="destacado-dark">"lo que entiendo es que sentiste..."</span>. Mostrá que te importa su perspectiva, aunque no coincidas.</p>
+
+                            <span class="subtitulo-dark">Comunicación asertiva</span>
+                            <p>Usá <span class="destacado-dark">"yo siento"</span> en lugar de "tú siempre". Expresá lo que necesitás sin atacar. Mantené un tono calmado y cuerpo neutro.</p>
+
+                            <span class="subtitulo-dark">Cómo pedir disculpas</span>
+                            <p>Reconocé específicamente qué hiciste mal. Expresá arrepentimiento genuino, no un "pero...". Comprométete a no repetirlo y cumplí.</p>
+
+                            <span class="subtitulo-dark">Llegar a acuerdos</span>
+                            <p>Busquen soluciones <span class="destacado-dark">win-win</span> donde nadie pierda. Establezcan compromisos claros y realistas. Acuerden un seguimiento para ver si funciona.</p>
+                        </div>
+                    </div>
+                </details>
+            </div>
+
+                <!-- Tarjeta 3: Si estás viendo la situación -->
+            <div class="aprender-tarjetas-desplegables">
+                <details class="tarjeta-dark">
+                    <summary class="aprender-tarjetas-desplegables-titulo">Si estás viendo la situación</summary>
+                    <div>
+                        <div class="aprender-tarjetas-desplegables-contenido">
+                            <span class="subtitulo-dark">De espectador a Agente de Cambio</span>
+                            <p>Pasá de Espectador a Upstander a través de estas formas seguras de intervenir:</p>
+                            <ul>
+                                <li><span class="destacado-dark">Distraer:</span> cambiá de tema, pedí ayuda a alguien, interrumpí con una pregunta.</li>
+                                <li><span class="destacado-dark">Delegar:</span> avisá a un adulto de confianza o autoridad.</li>
+                                <li><span class="destacado-dark">Diferir:</span> acompañá a la persona afectada después, escuchala.</li>
+                                <li><span class="destacado-dark">Documentar:</span> registrá lo que veas (con cuidado y solo si es seguro).</li>
+                            </ul>
+
+                            <span class="subtitulo-dark">Cómo apoyar a la persona afectada</span>
+                            <p>Acompañala, no la dejes sola. Escuchá sin juzgar ni minimizar. Validá sus sentimientos: "esto que sentís tiene sentido". Avisá a un adulto si la situación es grave.</p>
+                            <p class="nota-alerta-dark">Nunca te pongas en riesgo físico: prioritariamente buscá ayuda. Podés reportar de forma anónima usando esta misma app.</p>
+                        </div>
+                    </div>
+                </details>
+            </div>
+
+                <!-- Tarjeta 4: Derechos y Recursos -->
+            <div class="aprender-tarjetas-desplegables">
+                <details class="tarjeta-dark">
+                    <summary class="aprender-tarjetas-desplegables-titulo">Derechos y Recursos</summary>
+                    <div>
+                        <div class="aprender-tarjetas-desplegables-contenido">
+                            <span class="subtitulo-dark">En la escuela</span>
+                            <p>Tutor/a, preceptor/a, gabinete psicopedagógico, equipo de orientación, dirección. Son los primeros canales de ayuda.</p>
+
+                            <span class="subtitulo-dark">Líneas de ayuda oficiales (Argentina)</span>
+                            <p><span class="destacado-dark">Línea 102:</span> Niñez y adolescencia (Atención gratuita y confidencial).</p>
+                            <p><span class="destacado-dark">Línea 137:</span> Violencia familiar y digital.</p>
+
+                            <span class="subtitulo-dark">Adultos de confianza</span>
+                            <p>Familia, docentes, vecinos, referentes comunitarios. Hacé una lista mental de personas a las que podés recurrir si necesitás ayuda.</p>
+                        </div>
+                    </div>
+                </details>
+            </div>
+            
+        </section>
+
+        <!-- PANTALLA 4: HERRAMIENTAS -->
+    <section id="pantalla-herramientas" class="pantalla">
+        <div class="mediar-header">
+            <h2>Herramientas de Apoyo</h2>
+            <p class="texto-secundario-dark">Elegí el canal que necesites según la situación.</p>
+        </div>
+
+        <!-- 1. CANAL DE REPORTES -->
+        <div class="tarjeta-dark" style="margin-bottom: 20px;">
+            <h3 style="color: var(--azul-neon);">Canal de Reporte Anónimo</h3>
+            <p class="texto-secundario-dark" style="margin: 10px 0;">
+                Un espacio seguro para avisar conflictos o situaciones de violencia. Tu identidad está 100% protegida y el equipo escolar puede intervenir a tiempo.
+            </p>
+
+            <ul style="margin-bottom: 15px;">
+                <li><span class="destacado-dark">100% Anónimo:</span> Nadie sabrá que fuiste vos.</li>
+                <li><span class="destacado-dark">Sin rastreo:</span> No se piden datos personales.</li>
+                <li><span class="destacado-dark">Acto de cuidado:</span> Ayudás a quien lo necesita.</li>
+            </ul>
+
+<!-- Buscá este botón en tu pantalla de herramientas y dejalo así -->
+            <div class="boton-reporte-anonimo">
+                <a id="btn-reporte-anonimo" href="#" class="tu-clase-de-boton" target="_blank"><i class="fa-solid fa-mask"></i> Reporte Anónimo</a>
+            </div>
+
+
+            <p class="nota-alerta-dark" style="margin-top: 15px;">
+                <strong>Seguridad ante todo:</strong> Si la situación es urgente, contactá también a un adulto de confianza o una línea de ayuda oficial.
+            </p>
+        </div>
+
+        <!-- 2. ASISTENTE VIRTUAL -->
+        <div class="tarjeta-dark">
+            <h3 style="color: var(--azul-neon);">Asistente Virtual</h3>
+            <p class="texto-secundario-dark" style="margin: 10px 0;">
+                ¿Tenés dudas sobre cómo actuar? ¿Necesitás info sobre tus derechos o técnicas de calma? Consultame cualquier cosa, estoy para orientarte.
+            </p>
+
+            <button id="btn-iniciar-chat" class="btn-accion-azul" style="width: 100%;"><a href=""> Iniciar Asistente</a></button>
+        </div>
+    </section>
+
+    </main>
+    <!-- ⚡ TERMINA EL CAMBIO ⚡ -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- Nueva Barra de Navegación Inferior de 4 Botones -->
+    <nav class="app-nav">
+        <button class="nav-btn activo" data-pantalla="pantalla-aprender">
+            <i class="fa-solid fa-book-open"></i>
+            <span>Aprender</span>
+        </button>
+        <button class="nav-btn" data-pantalla="pantalla-regular">
+            <i class="fa-solid fa-heart-pulse"></i>
+            <span>Regular</span>
+        </button>
+        <button class="nav-btn" data-pantalla="pantalla-mediar">
+            <i class="fa-solid fa-hands-holding-circle"></i>
+            <span>Mediar</span>
+        </button>
+        <button class="nav-btn" data-pantalla="pantalla-herramientas">
+            <i class="fa-solid fa-screwdriver-wrench"></i>
+            <span>Herramientas</span>
+        </button>
+        </nav>
+
+
+
+
+
+
+
+
+
+
+        
+
+        <script src="script.js"></script>
+    </body>
+</html>

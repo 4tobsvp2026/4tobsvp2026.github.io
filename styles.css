@@ -1,0 +1,913 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+
+
+/* --- CONTENEDOR PRINCIPAL DE PANTALLAS (Actualizado) --- */
+.app-contenido {
+    padding-top: 80px;    
+    padding-bottom: 90px; 
+    height: 100vh;
+    overflow-y: auto;     /* Sigue permitiendo el scroll */
+    
+    /* 🔥 ESTO OCULTA LA BARRA DE SCROLL */
+    -ms-overflow-style: none;  /* Oculta en Internet Explorer y Edge antiguo */
+    scrollbar-width: none;     /* Oculta en Firefox */
+}
+
+/* Oculta la barra en Chrome, Safari, Opera y navegadores de celulares (Android/iOS) */
+.app-contenido::-webkit-scrollbar {
+    display: none;
+}
+
+
+/* 🌙 MODO OSCURO (Activación automática por el sistema) */
+@media (prefers-color-scheme: dark) {
+    :root {
+        /* --- Colores de Marca (Adaptados para no encandilar) --- */
+        --azul-electrico: #3B82F6;       /* Azul eléctrico un toque más luminoso sobre fondo oscuro */
+        --azul-brillante: #60A5FA;
+        --azul-oscuro: #1D4ED8;
+        
+        /* --- Fondos y Superficies --- */
+        --fondo-app: #0B0F19;            /* Negro azulado espacial ultra premium */
+        --superficie-tarjeta: #1E293B;   /* Gris azulado oscuro para que resalten las tarjetas */
+        --superficie-burbuja: #334155;   /* Gris oscuro para burbujas de chat */
+
+        /* --- Textos --- */
+        --texto-principal: #F8FAFC;      /* Blanco brillante impecable para leer de noche */
+        --texto-secundario: #CBD5E1;     /* Gris claro para párrafos */
+        --texto-mutado: #64748B;         /* Gris apagado para detalles menores */
+        --texto-sobre-azul: #FFFFFF;
+
+        /* --- Bordes --- */
+        --borde-sutil: #334155;          /* Bordes oscuros integrados con el diseño */
+        --borde-enfocado: #3B82F6;
+
+        /* --- Estados del Sistema --- */
+        --exito-fondo: #14532D;
+        --exito-texto: #BBF7D0;
+        --alerta-fondo: #713F12;
+        --alerta-texto: #FEF08A;
+        --error-fondo: #7F1D1D;
+        --error-texto: #FEE2E2;
+
+        /* --- Efectos Visuales --- */
+        --sombra-app: 0 4px 20px rgba(0, 0, 0, 0.5);
+        --degradado-principal: linear-gradient(135deg, #3B82F6, #1D4ED8);
+        --azul-neon: #00c6ff;
+    }
+}
+
+/* Reseteo general */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins" , -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; /* Tipografía limpia estilo celular */
+}
+
+body {
+    background-color: var(--fondo-app);
+    color: var(--texto-principal);
+    overflow: hidden; /* Evita rebotes raros de scroll en la app completa */
+}
+
+/* --- BARRA SUPERIOR FIXED --- */
+.app-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: var(--superficie-tarjeta);
+    border-bottom: 2px solid var(--borde-sutil);
+}
+
+/* Lo que siempre se ve */
+.header-visible {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    height: 65px;
+    position: relative;
+    z-index: 1002; /* Por encima del panel */
+    background-color: var(--superficie-tarjeta);
+}
+
+.colegio-tag {
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: var(--azul-electrico);
+    position: absolute;
+    top: 6px;
+    left: 20px;
+}
+
+.header-visible h1 {
+    font-size: 18px;
+    color: var(--texto-principal);
+    margin-top: 8px;
+}
+
+/* Botón de despliegue */
+.btn-menu {
+    background: none;
+    border: none;
+    color: var(--azul-electrico);
+    font-size: 22px;
+    cursor: pointer;
+    padding: 5px;
+    transition: transform 0.2s ease;
+}
+
+/* PANEL DESPLEGABLE */
+.header-panel {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh; /* Ocupa toda la pantalla al desplegarse */
+    background-color: var(--superficie-tarjeta);
+    z-index: 1001;
+    padding-top: 75px; /* Espacio para que no lo tape la barra fija */
+    
+    /* Efecto de animación: escondido arriba */
+    transform: translateY(-100%);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* CLASE MÁGICA: Se añade con JS para mostrar el panel */
+.header-panel.abierto {
+    transform: translateY(0);
+    box-shadow: var(--sombra-app);
+}
+
+/* Interior del Panel */
+.panel-contenido {
+    display: flex;
+    flex-direction: column;
+    padding: 25px;
+    gap: 20px;
+}
+
+.panel-contenido h3 {
+    font-size: 16px;
+    color: var(--texto-mutado);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.panel-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.panel-links a {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: var(--texto-principal);
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 600;
+    padding: 12px 15px;
+    border-radius: 12px;
+    background-color: var(--fondo-app);
+    transition: background 0.2s;
+}
+
+.panel-links a:hover {
+    background-color: var(--borde-sutil);
+}
+
+.panel-links i {
+    color: var(--azul-electrico);
+    width: 24px;
+}
+
+.panel-version {
+    margin-top: auto; /* Si usás flex, esto lo tira bien al fondo del panel */
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--texto-mutado);
+    text-align: center;
+    opacity: 0.7;
+}
+
+/* --- CONTENEDOR PRINCIPAL DE PANTALLAS --- */
+.app-contenido {
+    padding-top: 80px;    /* Espacio para que el header superior no tape el texto */
+    padding-bottom: 90px; /* Espacio para que la barra inferior no tape el contenido */
+    height: 100vh;
+    overflow-y: auto;     /* Permite hacer scroll vertical dentro de cada pantalla si el texto es largo */
+}
+
+/* Configuración base de cada pantalla */
+.pantalla {
+    display: none;        /* Ocultas por defecto */
+    padding: 0 20px;
+}
+
+/* Muestra únicamente la pantalla activa */
+.pantalla.activa {
+    display: block;
+}
+
+.pantalla h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+    color: var(--texto-principal);
+}
+
+.pantalla p {
+    color: var(--texto-secundario);
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+/* --- BARRA DE NAVEGACIÓN INFERIOR --- */
+.app-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    background-color: var(--superficie-tarjeta);
+    border-top: 2px solid var(--borde-sutil);
+    z-index: 1000;
+    
+    /* Flexbox distribuye los botones equitativamente */
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+
+.nav-btn-panel {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: var(--texto-principal);
+    background: var(--fondo-app);
+    border: none;
+    font-size: 18px;
+    font-weight: 600;
+    padding: 12px 15px;
+    border-radius: 12px;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.2s;
+}
+
+.nav-btn-panel:hover {
+    background-color: var(--borde-sutil);
+}
+
+.nav-btn-panel i {
+    color: var(--azul-electrico);
+    width: 24px;
+}
+
+
+.nav-btn {
+    background: none;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    color: var(--texto-mutado);
+    cursor: pointer;
+    flex: 1; /* Cada botón ocupa exactamente el mismo espacio */
+    height: 100%;
+    transition: all 0.2s ease;
+}
+
+/* Iconos de la barra */
+.fa-book-open, .fa-heart-pulse, .fa-hands-holding-circle, .fa-screwdriver-wrench {
+    font-size: 25px;
+}
+
+/* Texto abajo del icono */
+.nav-btn span {
+    font-size: 12px; /* Ajustado un toque para que no se pise en pantallas chicas */
+    font-weight: 600;
+}
+
+/* ESTADO ACTIVO: Cuando la pestaña está seleccionada */
+.nav-btn.activo {
+    color: var(--azul-electrico);
+}
+
+.nav-btn.activo i {
+    transform: translateY(-2px); /* Pequeño salto animado pro */
+    transition: transform 0.2s;
+}
+
+.aprender-tarjetas-titulo {
+    width: 100%;
+    margin-left: -2px;
+    border: 2px solid var(--borde-enfocado);
+    border-left: 6px solid var(--borde-enfocado);
+    border-radius: 20px;
+    padding: 20px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.destacado {
+    font-weight: bolder;
+}
+
+.aprender-tarjetas-desplegables-titulo {
+    font-weight: bolder;
+}
+
+.aprender-tarjetas-desplegables {
+    width: 100%;
+    border: 4px solid var(--borde-sutil);
+    padding: 20px;
+    border-radius: 20px;
+    border-bottom: 10px solid var(--borde-sutil);
+    background-color: var(--superficie-tarjeta);
+    margin-bottom: 20px;
+}
+
+.aprender-tarjetas-desplegables-contenido {
+    margin-top: 20px;
+    border: 2px solid var(--azul-oscuro);
+    border-radius: 20px;
+    padding: 20px;
+    background-color: var(--superficie-burbuja);
+    border-bottom: 6px solid var(--azul-oscuro);
+}
+
+
+
+
+
+
+
+
+/* --- DISEÑO ESPECÍFICO DE LA PANTALLA REGULAR --- */
+.regular-header {
+    margin-bottom: 20px;
+}
+
+.tarjeta-regular-info {
+    background-color: var(--superficie-tarjeta);
+    border-left: 4px solid var(--azul-electrico);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 20px;
+    box-shadow: var(--sombra-app);
+}
+
+.tarjeta-regular-info h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.tarjeta-regular-info p {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.nota-alerta {
+    font-weight: 500;
+    color: var(--azul-electrico) !important;
+}
+
+.tarjeta-ejercicio {
+    background-color: var(--superficie-tarjeta);
+    border: 1px solid var(--borde-sutil);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 25px;
+    box-shadow: var(--sombra-app);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.ejercicio-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.badge-estado {
+    background-color: var(--borde-sutil);
+    color: var(--texto-secundario);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+/* Círculo de Respiración */
+.circulo-respiracion-contenedor {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 140px;
+}
+
+.circulo-respiracion {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: var(--degradado-principal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--texto-sobre-azul);
+    font-size: 28px;
+    font-weight: bold;
+    transition: transform 1s linear; /* Suaviza el cambio de tamaño */
+}
+
+/* Efectos visuales de animación del círculo */
+.circulo-respiracion.inhalar {
+    transform: scale(1.4);
+    box-shadow: 0 0 20px rgba(0, 82, 255, 0.4);
+}
+
+.circulo-respiracion.retener {
+    transform: scale(1.4);
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.6);
+}
+
+.circulo-respiracion.exhalar {
+    transform: scale(1);
+}
+
+.ejercicio-descripcion {
+    font-size: 13px !important;
+    color: var(--texto-secundario);
+    line-height: 1.4;
+}
+
+/* Selector de minutos y Reloj */
+.selectores-tiempo {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-tiempo {
+    flex: 1;
+    background-color: var(--fondo-app);
+    border: 1px solid var(--borde-sutil);
+    color: var(--texto-secundario);
+    padding: 8px 0;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-tiempo.active {
+    background-color: var(--azul-electrico);
+    color: var(--texto-sobre-azul);
+    border-color: var(--azul-electrico);
+}
+
+.reloj-display {
+    font-size: 48px;
+    font-weight: 700;
+    text-align: center;
+    color: var(--texto-principal);
+    letter-spacing: 2px;
+    margin: 10px 0;
+}
+
+.btn-accion-azul {
+    background-color: var(--azul-electrico);
+    color: var(--texto-sobre-azul);
+    border: none;
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-accion-azul:hover {
+    background-color: var(--azul-oscuro);
+}
+
+
+
+
+
+/* --- COMPONENTE: PANTALLA MEDIAR --- */
+#pantalla-mediar.activa {
+    display: flex;
+    flex-direction: column;
+}
+
+.mediar-header {
+    margin-bottom: 20px;
+}
+
+.mediar-header p {
+    color: var(--texto-secundario);
+    font-size: 14px;
+    line-height: 1.4;
+    border: 2px solid var(--azul-oscuro);
+    border-radius: 20px;
+    padding: 20px;
+    background-color: var(--superficie-tarjeta);
+    border-bottom: 8px solid var(--azul-oscuro);
+    color: var(--azul-electrico);
+    margin-top: 20px;
+}
+
+/* Subtítulos internos de las secciones de cada tarjeta */
+.subtitulo-dark {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--azul-electrico); /* O tu variable de color de acento principal */
+    margin-top: 16px;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+}
+
+/* Ajustes para los bloques de texto informativos */
+.aprender-tarjetas-desplegables-contenido p {
+    color: var(--texto-secundario);
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+/* Listas de acciones (Upstander, qué hacer, etc.) */
+.aprender-tarjetas-desplegables-contenido ul {
+    margin-left: 20px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.aprender-tarjetas-desplegables-contenido li {
+    font-size: 14px;
+    color: var(--texto-secundario);
+    line-height: 1.4;
+}
+
+/* Resaltados internos específicos */
+.destacado-dark {
+    color: var(--texto-principal);
+    font-weight: 600;
+    background-color: rgba(56, 189, 248, 0.15); /* Fondo azul traslúcido muy sutil */
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+/* Bloques de advertencia de riesgo o llamadas de atención importantes */
+.nota-alerta-dark {
+    background-color: rgba(245, 158, 11, 0.15);
+    border-left: 4px solid #f59e0b;
+    padding: 12px;
+    border-radius: 6px;
+    color: #fcd34d;
+    font-size: 13px;
+    line-height: 1.4;
+    margin-top: 14px;
+}
+
+.tarjeta-dark {
+    border: 3px solid var(--azul-electrico);
+    padding: 40px;
+    border-radius: 20px;
+    border-bottom: 10px solid var(--azul-electrico);
+}
+
+
+
+
+
+
+.config-contenedor {
+    margin-top: 100px;
+    border: 4px solid var(--azul-oscuro);
+    padding: 30px;
+    border-radius: 20px;
+    border-bottom: 14px solid var(--azul-oscuro);
+    background-color: var(--superficie-tarjeta);
+}
+
+
+.config-subtitulo {
+    font-weight: bolder;
+}
+
+.config-tarjeta-descripcion {
+    border: 4px solid var(--borde-sutil);
+    border-left: 10px solid var(--borde-sutil);
+    margin: 15px 0;
+    padding: 10px 5px;
+    border-radius: 15px;
+    background-color: var(--superficie-tarjeta);
+}
+
+#input-url-formulario {
+    border: none;
+    background-color: transparent;
+    width: 100%;
+    margin-bottom: 20px;
+    border-left: 4px solid var(--borde-enfocado);
+    padding: 10px 4px;
+    border-bottom: 4px solid var(--borde-enfocado);
+    border-radius: 6px;
+}
+
+#input-url-formulario::placeholder {
+    color: var(--azul-brillante);
+}
+
+#btn-guardar-config {
+    border: 2px solid var(--azul-brillante);
+    border-radius: 10px;
+    padding: 18px;
+    width: 100%;
+    color: var(--azul-electrico);
+    background-color: var(--borde-sutil);
+    font-size: 1.1rem;
+}
+
+.boton-reporte-anonimo {
+    text-align: center;
+    background-color: var(--azul-electrico);
+    border-radius: 10px;
+    padding: 10px;
+}
+
+#btn-reporte-anonimo {
+    color: rgb(255, 255, 255);
+    text-decoration: none;
+}
+
+
+
+
+
+
+
+
+#btn-iniciar-chat a {
+    color: rgb(255, 255, 255);
+    text-decoration: none;
+}
+
+
+
+
+
+
+
+
+
+
+/* ==========================================
+   ESTILOS: MÓDULO DE REGULACIÓN CORPORAL
+   ========================================== */
+
+/* Clases de Utilidad */
+.oculto {
+    display: none !important;
+}
+
+.btn-full {
+    width: 100%;
+}
+
+.mt-10 {
+    margin-top: 10px;
+}
+
+.mt-15 {
+    margin-top: 15px;
+}
+
+.separador-sutil {
+    border: none;
+    border-top: 1px solid var(--borde-sutil);
+    margin: 15px 0;
+}
+
+/* Tarjeta Principal y Encabezado */
+.modulo-regulacion-box {
+    margin-top: 20px;
+}
+
+.desc-modulo {
+    margin-bottom: 15px;
+}
+
+.icono-neon {
+    color: var(--azul-neon);
+}
+
+.badge-paso {
+    display: inline-block;
+    background-color: var(--azul-electrico);
+    color: var(--texto-sobre-azul);
+    font-size: 11px;
+    font-weight: bold;
+    padding: 3px 8px;
+    border-radius: 12px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.paso-circuito {
+    background-color: var(--fondo-app);
+    border: 1px solid var(--borde-sutil);
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 15px;
+}
+
+.paso-circuito h4 {
+    margin-bottom: 8px;
+    color: var(--texto-principal);
+}
+
+.paso-circuito p {
+    font-size: 13px;
+    color: var(--texto-secundario);
+    line-height: 1.4;
+}
+
+/* Cronómetro y Pulsaciones */
+.cronometro-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--superficie-tarjeta);
+    border: 2px solid var(--azul-electrico);
+    border-radius: 12px;
+    padding: 15px;
+    margin: 15px 0;
+}
+
+.numero-cronometro {
+    font-size: 42px;
+    font-weight: bold;
+    color: var(--azul-neon);
+    font-family: monospace;
+    margin-bottom: 8px;
+}
+
+.btn-mini-accion {
+    background: var(--degradado-principal);
+    color: var(--texto-sobre-azul);
+    border: none;
+    border-radius: 6px;
+    padding: 8px 15px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.btn-mini-accion:hover {
+    opacity: 0.9;
+}
+
+.input-pulso-grupo {
+    display: none;
+    margin-top: 10px;
+}
+
+.input-pulso-grupo label {
+    font-size: 13px;
+    color: var(--texto-principal);
+    display: block;
+    margin-bottom: 5px;
+}
+
+.input-flex {
+    display: flex;
+    gap: 10px;
+}
+
+.input-flex input[type="number"] {
+    flex: 1;
+    background-color: var(--superficie-tarjeta);
+    border: 1px solid var(--borde-sutil);
+    color: var(--texto-principal);
+    padding: 8px 12px;
+    border-radius: 6px;
+    outline: none;
+    font-size: 14px;
+}
+
+.mensaje-resultado {
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    background-color: rgba(0, 198, 255, 0.1);
+    border-left: 4px solid var(--azul-neon);
+    color: var(--texto-principal);
+}
+
+/* Grid de Emociones */
+.grid-emociones {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.btn-emocion {
+    background-color: var(--superficie-tarjeta);
+    border: 1px solid var(--borde-sutil);
+    color: var(--texto-principal);
+    padding: 12px 8px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-emocion:hover, .btn-emocion.seleccionada {
+    background-color: var(--azul-electrico);
+    color: var(--texto-sobre-azul);
+    border-color: var(--azul-neon);
+    transform: translateY(-2px);
+}
+
+/* Secciones de Escaneo y Rutina */
+.box-escaneo, .box-rutina {
+    background-color: var(--superficie-tarjeta);
+    border-radius: 8px;
+    padding: 12px;
+    margin-top: 12px;
+}
+
+.box-escaneo h5, .box-rutina h5 {
+    color: var(--azul-neon);
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.box-escaneo ul, .box-rutina ol {
+    padding-left: 20px;
+    font-size: 13px;
+    color: var(--texto-principal);
+    line-height: 1.5;
+}
+
+.box-escaneo li, .box-rutina li {
+    margin-bottom: 6px;
+}
+
+/* Resumen Comparativo y Escala */
+.tarjeta-resumen {
+    background-color: var(--superficie-tarjeta);
+    border: 1px solid var(--azul-electrico);
+    border-radius: 8px;
+    padding: 15px;
+}
+
+.tarjeta-resumen h5 {
+    color: var(--azul-neon);
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.tarjeta-resumen p {
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+input[type="range"] {
+    width: 100%;
+    margin: 10px 0;
+    accent-color: var(--azul-neon);
+}
+
+.visor-escala {
+    text-align: center;
+    font-weight: bold;
+    font-size: 16px;
+    color: var(--azul-neon);
+    margin-top: 5px;
+}
